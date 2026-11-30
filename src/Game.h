@@ -1,4 +1,5 @@
 
+
 #pragma once
 
 #include <SFML/Graphics.hpp>
@@ -25,9 +26,9 @@ class Game
 	void mouseButtonPressed(const sf::Event::MouseButtonPressed* event);
 	void mouseButtonReleased(const sf::Event::MouseButtonReleased* event);
 	void keyPressed(const sf::Event::KeyPressed* event);
-	void keyReleased(const sf::Event::KeyReleased* event);
+    	void keyReleased(const sf::Event::KeyReleased* event);
 	void mouseMoved(const sf::Event::MouseMoved* event);
-	void setChatWindow(sf::String text);
+	void setChatWindow(const sf::String& text);
 	sf::Text* recent_chat = nullptr;
 
  private:
@@ -46,4 +47,3 @@ class Game
 	GameState game_state;
 
 };
-

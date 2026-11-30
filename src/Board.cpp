@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Board.h"
 
-Board::Board(sf::RenderWindow& _window) : window(_window)
+Board::Board(sf::RenderWindow& _window, Game& _game) : window(_window), game(_game)
 {
     piece_size_target = { 0,0 };
     current_turn = 0;
@@ -9,9 +9,7 @@ Board::Board(sf::RenderWindow& _window) : window(_window)
 
 void Board::update()
 {
-
 }
-
 void Board::init()
 {
     sf::Vector2u window_size = window.getSize();
@@ -124,8 +122,8 @@ void Board::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
             }
             else if (piece->getOrigin() != piece->getDestination())
             {
-                Game.setChatWindow("Piece moved from (" << piece->getOrigin().x << "," << piece->getOrigin().y
-                    << ") to (" << piece->getDestination().x << "," << piece->getDestination().y << ").");
+                game.setChatWindow("Piece moved from (" + std::to_string(piece->getOrigin().x) + "," + std::to_string(piece->getOrigin().y)
+                    + ") to (" + std::to_string(piece->getDestination().x) + "," + std::to_string(piece->getDestination().y) + ").");
                 std::cout << "Piece moved from (" << piece->getOrigin().x << "," << piece->getOrigin().y
                     << ") to (" << piece->getDestination().x << "," << piece->getDestination().y << ")." << std::endl;
                 //If the piece has been placed, and it's not where it came from, end the turn

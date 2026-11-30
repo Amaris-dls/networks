@@ -14,7 +14,7 @@ enum Colour // This ordering is important!
 class Board
 {
 public:
-	Board(sf::RenderWindow& _window);
+	Board(sf::RenderWindow& _window, Game& _game);
 	void init();
 	void render();
 	void update();
@@ -25,7 +25,7 @@ public:
 	void moveByCoords(sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) const;
 private:
 	sf::RenderWindow& window;
-
+	Game& game;
 	//Board implementation
 	sf::Vector2i grid_size;
 	sf::Vector2f grid_origin;
@@ -48,6 +48,7 @@ private:
 	//Mouse interactions with the board & pieces Maybe change these to weak pointers
 	std::shared_ptr<Piece> held_piece = nullptr;
 	std::shared_ptr<Tile> hover_tile = nullptr;
+
 
 	
 

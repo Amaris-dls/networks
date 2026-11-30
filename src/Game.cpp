@@ -16,7 +16,7 @@ Game::~Game()
 
 bool Game::init()
 {
-    board = std::make_shared<Board>(window);
+    board = std::make_shared<Board>(window, *this);
     board->init();
 
     font = new sf::Font();
@@ -58,6 +58,7 @@ void Game::render()
     window.draw(*host_button);
     window.draw(*join_button); 
     window.draw(*chat_title);
+    window.draw(*recent_chat);
 }
 
 void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
@@ -110,7 +111,7 @@ void Game::mouseMoved(const sf::Event::MouseMoved* event)
     board->mouseMoved(event);
 }
 
-void setChatWindow( sf::String text) {
+void Game::setChatWindow(const sf::String& text) {
     recent_chat->setString(text);
 }
 
