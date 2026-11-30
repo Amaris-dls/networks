@@ -124,6 +124,8 @@ void Board::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
             }
             else if (piece->getOrigin() != piece->getDestination())
             {
+                Game.setChatWindow("Piece moved from (" << piece->getOrigin().x << "," << piece->getOrigin().y
+                    << ") to (" << piece->getDestination().x << "," << piece->getDestination().y << ").");
                 std::cout << "Piece moved from (" << piece->getOrigin().x << "," << piece->getOrigin().y
                     << ") to (" << piece->getDestination().x << "," << piece->getDestination().y << ")." << std::endl;
                 //If the piece has been placed, and it's not where it came from, end the turn
@@ -219,5 +221,6 @@ void Board::endTurn()
 }
 
 void Board::moveByCoords(sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) const{
+    
 
 }

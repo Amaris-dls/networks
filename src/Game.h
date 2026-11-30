@@ -27,6 +27,8 @@ class Game
 	void keyPressed(const sf::Event::KeyPressed* event);
 	void keyReleased(const sf::Event::KeyReleased* event);
 	void mouseMoved(const sf::Event::MouseMoved* event);
+	void setChatWindow(sf::String text);
+	sf::Text* recent_chat = nullptr;
 
  private:
 	sf::RenderWindow& window;
@@ -38,6 +40,8 @@ class Game
 	sf::Font* font = nullptr;
 	sf::Text* host_button = nullptr;
     sf::Text* join_button = nullptr;
+	sf::Text* chat_title = nullptr;
+	
 
 	GameState game_state;
 

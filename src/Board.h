@@ -3,6 +3,7 @@
 #include <vector>
 #include "Tile.h"
 #include "Player.h"
+#include "Game.h"
 
 enum Colour // This ordering is important!
 {
@@ -47,6 +48,8 @@ private:
 	//Mouse interactions with the board & pieces Maybe change these to weak pointers
 	std::shared_ptr<Piece> held_piece = nullptr;
 	std::shared_ptr<Tile> hover_tile = nullptr;
+
+	
 
 	int current_turn;
 };
