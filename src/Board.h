@@ -3,29 +3,34 @@
 #include <vector>
 #include "Tile.h"
 #include "Player.h"
-#include "Game.h"
+//#include "Game.h"
 
 enum Colour // This ordering is important!
 {
 	RED,
 	BLACK
 };
+struct Move {
+public:
+	sf::Vector2f origin;
+	sf::Vector2f destination;
+};
 
 class Board
 {
 public:
-	Board(sf::RenderWindow& _window, Game& _game);
+	Board(sf::RenderWindow& _window);
 	void init();
 	void render();
-	void update();
+	std::vector<Move> update();
 	void mouseButtonPressed(const sf::Event::MouseButtonPressed* event);
 	void mouseButtonReleased(const sf::Event::MouseButtonReleased* event);
 	void mouseMoved(const sf::Event::MouseMoved* event);
 	void endTurn();
-	void moveByCoords(sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) const;
+	void moveByCoords(sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) ;
 private:
 	sf::RenderWindow& window;
-	Game& game;
+	//Game& game;
 	//Board implementation
 	sf::Vector2i grid_size;
 	sf::Vector2f grid_origin;
@@ -51,6 +56,8 @@ private:
 
 	std::unique_ptr<Tile> tile;
 	std::unique_ptr<Tile> tile_destination;
+
+	std::vector<std::unique_ptr<Move>> moves;
 
 	
 

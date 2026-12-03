@@ -15,6 +15,8 @@ enum GameState {
 	PLAYING
 };
 
+
+
 class Game
 {
  public:
@@ -45,5 +47,7 @@ class Game
 	
 
 	GameState game_state;
+
+	
 
 };

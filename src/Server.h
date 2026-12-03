@@ -22,6 +22,7 @@ public:
 	
 private:
 	std::vector<std::thread> workers;
+	std::shared_ptr<Board> board;
 	std::vector<std::unique_ptr<sf::TcpSocket>> connections;
 	std::unique_ptr<sf::TcpListener> listener;
 	bool running = true;

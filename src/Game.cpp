@@ -16,7 +16,7 @@ Game::~Game()
 
 bool Game::init()
 {
-    board = std::make_shared<Board>(window, *this);
+    board = std::make_shared<Board>(window);
     board->init();
 
     font = new sf::Font();
@@ -69,7 +69,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
             game_state = HOSTING;
             recent_chat->setString("Creating server, hosting");
             std::cout << "Creating server, hosting" << std::endl;
-            server = std::make_unique<Server>();
+            server = std::make_unique<Server>(board);
             server->init();
             std::thread server_thread([&]() {
                 server->run();
@@ -80,7 +80,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
             game_state = JOINING;
             recent_chat->setString("Connecting to server");
             std::cout << "Connecting to server" << std::endl;
-            client = std::make_unique<Client>();
+            client = std::make_unique<Client>(board);
             if (client->connect()) {
                 std::thread client_thread([&]() {
                     client->run();

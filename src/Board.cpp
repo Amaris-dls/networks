@@ -1,14 +1,20 @@
 #include <iostream>
 #include "Board.h"
 
-Board::Board(sf::RenderWindow& _window, Game& _game) : window(_window), game(_game)
+Board::Board(sf::RenderWindow& _window) : window(_window)
 {
     piece_size_target = { 0,0 };
     current_turn = 0;
 }
 
-void Board::update()
+std::vector<Move> Board::update()
 {
+    std::vector<Move> to_send;
+    if (!moves.empty()) {
+        to_send.emplace_back(moves.back());
+        moves.clear();
+    }
+    return to_send;
 }
 void Board::init()
 {
@@ -88,6 +94,7 @@ void Board::init()
 
     tile = std::make_unique<Tile>();
     tile_destination = std::make_unique<Tile>();
+    //moves = std::make_unique<Move>();
 }
 
 void Board::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
@@ -125,10 +132,14 @@ void Board::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
             }
             else if (piece->getOrigin() != piece->getDestination())
             {
-                game.setChatWindow("Piece moved from (" + std::to_string(piece->getOrigin().x) + "," + std::to_string(piece->getOrigin().y)
-                    + ") to (" + std::to_string(piece->getDestination().x) + "," + std::to_string(piece->getDestination().y) + ").");
+                /*game.setChatWindow("Piece moved from (" + std::to_string(piece->getOrigin().x) + "," + std::to_string(piece->getOrigin().y)
+                    + ") to (" + std::to_string(piece->getDestination().x) + "," + std::to_string(piece->getDestination().y) + ").");*/
                 std::cout << "Piece moved from (" << piece->getOrigin().x << "," << piece->getOrigin().y
                     << ") to (" << piece->getDestination().x << "," << piece->getDestination().y << ")." << std::endl;
+                moves.emplace_back();
+                //swap console output for adding move to vector 
+                 
+                
                 //If the piece has been placed, and it's not where it came from, end the turn
                 endTurn();
             }
@@ -221,7 +232,7 @@ void Board::endTurn()
     }
 }
 
-void Board::moveByCoords(sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) const{
+void Board::moveByCoords(sf::Vector2f _origin, sf::Vector2f _destination) {
     /*tile = grid[_origin.x + _origin.y * grid_size.x];
     tile_destination = grid[_destination.x + _destination.y * grid_size.x];
     if (tile->getPiece() == nullptr) {
