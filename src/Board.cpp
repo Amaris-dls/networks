@@ -85,6 +85,9 @@ void Board::init()
 
     //Start at turn 0, players will go in order from lowest to highest position in the players vector
     current_turn = 0;
+
+    tile = std::make_unique<Tile>();
+    tile_destination = std::make_unique<Tile>();
 }
 
 void Board::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
@@ -219,6 +222,20 @@ void Board::endTurn()
 }
 
 void Board::moveByCoords(sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) const{
+    /*tile = grid[_origin.x + _origin.y * grid_size.x];
+    tile_destination = grid[_destination.x + _destination.y * grid_size.x];
+    if (tile->getPiece() == nullptr) {
+        std::cout << "tile sent over packet does not contain piece";
+    }
+    else {
+        grid[_origin.x + _origin.y * grid_size.x]->movePiece(&grid[_destination.x + _destination.y * grid_size.x]);
+    }*/
+    if (grid[_origin.x + _origin.y * grid_size.x]->getPiece() == nullptr) {
+        std::cout << "tile sent over packet does not contain piece";
+    }
+    else {
+        grid[_origin.x + _origin.y * grid_size.x]->movePiece(*grid[_destination.x + _destination.y * grid_size.x]);
+    }
     
-
+    endTurn();
 }

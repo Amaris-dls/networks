@@ -41,7 +41,8 @@ void Client::input(){
         sf::Packet packet = packData(str);
         if(connected){
             //socket->send(reinterpret_cast<char*>(str.data()), str.length());
-            i_socket->send(packet);
+            //i_socket->send(packet)
+            socket->send(packet);
         }
     }
 }

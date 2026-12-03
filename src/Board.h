@@ -49,6 +49,8 @@ private:
 	std::shared_ptr<Piece> held_piece = nullptr;
 	std::shared_ptr<Tile> hover_tile = nullptr;
 
+	std::unique_ptr<Tile> tile;
+	std::unique_ptr<Tile> tile_destination;
 
 	
 

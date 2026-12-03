@@ -5,6 +5,7 @@
 #include <atomic>
 #include <SFML/Graphics.hpp>
 #include "Board.h"
+#include <mutex>
 
 class Client {
 
@@ -21,6 +22,7 @@ public:
     private:
         std::unique_ptr<sf::TcpSocket> socket;
         std::shared_ptr<Board> board;
+        std::mutex board_mutex;
         //sf::Packet packet;
        // sf::Socket::Status status = socket->receive(packet);
         //std::string string;
