@@ -49,7 +49,18 @@ bool Game::init()
 
 void Game::update(float dt)
 {
-
+    std::vector<Move> moves = board->update();
+    if(!moves.empty()){
+        if(server != nullptr){
+            sf::Packet packet = server->packData("", moves.back().origin, moves.back().destination);
+            server->send_move(packet);
+        }
+        else if(client != nullptr){
+            sf::Packet packet = client->packData("", moves.back().origin, moves.back().destination);
+            client->send_move(packet);
+        }
+    }
+    
 }
 
 void Game::render()
@@ -66,6 +77,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
     board->mouseButtonPressed(event);
     if(game_state == MENU){
         if(host_button->getGlobalBounds().contains(sf::Vector2f(event->position))){
+            board->setPlayerNumber(0);
             game_state = HOSTING;
             recent_chat->setString("Creating server, hosting");
             std::cout << "Creating server, hosting" << std::endl;
@@ -77,6 +89,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
            server_thread.detach();
         }
         else if(join_button->getGlobalBounds().contains(sf::Vector2f(event->position))){
+            board->setPlayerNumber(1);
             game_state = JOINING;
             recent_chat->setString("Connecting to server");
             std::cout << "Connecting to server" << std::endl;

@@ -15,9 +15,10 @@ public:
 	void listen(sf::TcpSocket& c_socket);
 	void send(std::string buffer, sf::TcpSocket& c_socket);
 	void input();
-	void relay(std::string buffer, sf::TcpSocket& c_socket);
+	void relay(std::string buffer, sf::Vector2f _origin, sf::Vector2f _destination, sf::TcpSocket& c_socket);
 	sf::Packet packData(std::string _string = "", sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) const;
 	void unpackData(sf::Packet _packet, std::string& _string, sf::Vector2f& _origin, sf::Vector2f& _destination);
+	void send_move(sf::Packet& packet);
 
 	
 private:

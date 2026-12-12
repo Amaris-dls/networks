@@ -11,9 +11,9 @@ enum Colour // This ordering is important!
 	BLACK
 };
 struct Move {
-public:
-	sf::Vector2f origin;
-	sf::Vector2f destination;
+	public:
+		sf::Vector2f origin;
+		sf::Vector2f destination;
 };
 
 class Board
@@ -28,6 +28,7 @@ public:
 	void mouseMoved(const sf::Event::MouseMoved* event);
 	void endTurn();
 	void moveByCoords(sf::Vector2f _origin = { -1, -1 }, sf::Vector2f _destination = { -1, -1 }) ;
+	void setPlayerNumber(int _player_number);
 private:
 	sf::RenderWindow& window;
 	//Game& game;
@@ -57,7 +58,8 @@ private:
 	std::unique_ptr<Tile> tile;
 	std::unique_ptr<Tile> tile_destination;
 
-	std::vector<std::unique_ptr<Move>> moves;
+	std::vector<Move> moves;
+	int player_number;
 
 	
 

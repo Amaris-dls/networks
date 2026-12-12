@@ -12,7 +12,7 @@ sf::Packet Client::packData(std::string _string, sf::Vector2f _origin, sf::Vecto
 }
 
 void Client::unpackData(sf::Packet _packet, std::string& _string, sf::Vector2f& _origin, sf::Vector2f& _destination) {
-    _packet >> _string >> _origin.y >> _destination.x >> _destination.y;
+    _packet >> _string >> _origin.x >> _origin.y >> _destination.x >> _destination.y;
     
 }
 
@@ -53,7 +53,7 @@ void Client::run(){
     input_thread.detach();
 
     while(running){
-        char static_buffer[1028];
+        //char static_buffer[1028];
         while(connected){
             std::size_t received;
             sf::Packet packet;
@@ -65,8 +65,8 @@ void Client::run(){
                 socket->disconnect();
                 break;
             }
-            else{
-                if(received < 1028) static_buffer[received] = '\0';
+            else if (status == sf::Socket::Status::Done){
+                //if(received < 1028) static_buffer[received] = '\0';
                 std::string string;
                 sf::Vector2f origin;
                 sf::Vector2f destination;
@@ -78,8 +78,13 @@ void Client::run(){
                     std::lock_guard<std::mutex> lck(board_mutex);
                     board->moveByCoords(origin, destination);
                 }
-                std::cout << static_buffer << std::endl;
+                //std::cout << static_buffer << std::endl;
             }
         }
+    }
+}
+void Client::send_move(sf::Packet& packet){
+    if(socket != nullptr && connected){
+        socket->send(packet);
     }
 }
