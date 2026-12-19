@@ -35,12 +35,12 @@ bool Game::init()
     join_button = new sf::Text(*font, "Join Game", 30);
     join_button->setFillColor(sf::Color::White);
     join_button->setPosition({900, 200});
-    chat_title = new sf::Text(*font, "CHAT", 30);
+    /*chat_title = new sf::Text(*font, "CHAT", 30);
     chat_title->setFillColor(sf::Color::White);
-    chat_title->setPosition({ 1000, 50 });
+    chat_title->setPosition({ 1000, 450 });
     recent_chat = new sf::Text(*font, "new chat", 30);
     recent_chat->setFillColor(sf::Color::White);
-    recent_chat->setPosition({ 1000, 60 });
+    recent_chat->setPosition({ 1000, 500 });*/
 
     game_state = MENU;
 
@@ -68,8 +68,8 @@ void Game::render()
     board->render(); 
     window.draw(*host_button);
     window.draw(*join_button); 
-    window.draw(*chat_title);
-    window.draw(*recent_chat);
+    //window.draw(*chat_title);
+    //window.draw(*recent_chat);
 }
 
 void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
@@ -79,7 +79,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
         if(host_button->getGlobalBounds().contains(sf::Vector2f(event->position))){
             board->setPlayerNumber(0);
             game_state = HOSTING;
-            recent_chat->setString("Creating server, hosting");
+            //recent_chat->setString("Creating server, hosting");
             std::cout << "Creating server, hosting" << std::endl;
             server = std::make_unique<Server>(board);
             server->init();
@@ -91,7 +91,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
         else if(join_button->getGlobalBounds().contains(sf::Vector2f(event->position))){
             board->setPlayerNumber(1);
             game_state = JOINING;
-            recent_chat->setString("Connecting to server");
+            //recent_chat->setString("Connecting to server");
             std::cout << "Connecting to server" << std::endl;
             client = std::make_unique<Client>(board);
             if (client->connect()) {
@@ -125,7 +125,7 @@ void Game::mouseMoved(const sf::Event::MouseMoved* event)
 }
 
 void Game::setChatWindow(const sf::String& text) {
-    recent_chat->setString(text);
+    //recent_chat->setString(text);
 }
 
 
